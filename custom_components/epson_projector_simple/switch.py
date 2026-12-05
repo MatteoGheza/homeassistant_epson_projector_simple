@@ -30,18 +30,8 @@ class EpsonSwitch(CoordinatorEntity, SwitchEntity):
         # Switches only available when device is on and online
         return self.coordinator.data.get("available", False) and self.coordinator.data.get("power") == "on"
 
-    async def async_turn_on(self, **kwargs):
-        try:
-            projector = self.coordinator.get_projector()
-            await projector.send_command(self.cmd_on, timeout=5)
-            await self.coordinator.async_request_refresh()
-        except Exception:  # noqa: BLE001, S110
-            pass
+    async def async_turn_on(self, **kwargs):  # noqa: ARG002
+        await self.coordinator.async_set_switch(self.switch_type, self.cmd_on, True)  # noqa: FBT003
 
-    async def async_turn_off(self, **kwargs):
-        try:
-            projector = self.coordinator.get_projector()
-            await projector.send_command(self.cmd_off, timeout=5)
-            await self.coordinator.async_request_refresh()
-        except Exception:  # noqa: BLE001, S110
-            pass
+    async def async_turn_off(self, **kwargs):  # noqa: ARG002
+        await self.coordinator.async_set_switch(self.switch_type, self.cmd_off, False)  # noqa: FBT003

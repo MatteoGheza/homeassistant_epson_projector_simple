@@ -1,4 +1,3 @@
-from epson_projector.const import TURN_OFF, TURN_ON
 from homeassistant.components.media_player import (
     MediaPlayerEntity,
     MediaPlayerEntityFeature,
@@ -28,9 +27,9 @@ class EpsonMediaPlayer(CoordinatorEntity, MediaPlayerEntity):
             return None # HA translates this to unavailable
 
         power = self.coordinator.data.get("power")
-        if power == "on":
+        if power in ["on", "warmup"]:
             return MediaPlayerState.ON
-        if power in ["off", "warmup", "cooldown"]:
+        if power in ["off", "cooldown"]:
             return MediaPlayerState.OFF
         return None
 
@@ -39,17 +38,7 @@ class EpsonMediaPlayer(CoordinatorEntity, MediaPlayerEntity):
         return self.coordinator.data.get("available", False)
 
     async def async_turn_on(self):
-        try:
-            projector = self.coordinator.get_projector()
-            await projector.send_command(TURN_ON, timeout=5)
-            await self.coordinator.async_request_refresh()
-        except Exception:  # noqa: BLE001, S110
-            pass
+        await self.coordinator.async_power(True)  # noqa: FBT003
 
     async def async_turn_off(self):
-        try:
-            projector = self.coordinator.get_projector()
-            await projector.send_command(TURN_OFF, timeout=5)
-            await self.coordinator.async_request_refresh()
-        except Exception:  # noqa: BLE001, S110
-            pass
+        await self.coordinator.async_power(False)  # noqa: FBT003
