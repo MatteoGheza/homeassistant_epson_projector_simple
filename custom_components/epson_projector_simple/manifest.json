@@ -6,6 +6,6 @@
   "documentation": "https://github.com/MatteoGheza/homeassistant_epson_projector_simple",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/MatteoGheza/homeassistant_epson_projector_simple/issues",
-  "requirements": ["epson-projector@git+https://github.com/MatteoGheza/epson_projector.git@98aaefd84782c1afa85a9910d3fcd1b8560afe5d", "aiohttp"],
+  "requirements": ["epson-projector@git+https://github.com/MatteoGheza/epson_projector.git@98aaefd84782c1afa85a9910d3fcd1b8560afe5d"],
   "version": "0.2.0"
 }
